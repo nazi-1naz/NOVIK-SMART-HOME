@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="خانه هوشمند نویک؛ آشنایی با هوشمندسازی ساختمان، تجهیزات و راهکارهای کنترل هوشمند خانه.">
+<title>خانه هوشمند نویک | زندگی هوشمند، کنترل ساده‌تر</title>
+<style>
+
+:root{
+ --bg:#f4f6f7;--paper:#ffffff;--paper2:#f8fafb;--line:#dce3e7;
+ --text:#18232b;--muted:#65737d;--silver:#aab5bc;
+ --accent:#b58b50;--accent2:#7895a2;--glow:rgba(181,139,80,.32);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,sans-serif;line-height:1.9;letter-spacing:.04px}
+a{color:inherit;text-decoration:none}
+.container{width:min(1200px,91%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.91);border-bottom:1px solid #e1e6e9;backdrop-filter:blur(18px)}
+.nav{height:86px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:14px;font-weight:800;font-size:1.18rem;letter-spacing:1.4px;color:#172630}
+.logo{width:47px;height:47px;border:1px solid #b58b50;display:grid;place-items:center;color:#a77c43;font-family:Georgia,serif;font-size:1.45rem;background:linear-gradient(145deg,#fff,#f4eee5);box-shadow:0 0 17px rgba(181,139,80,.2),inset 0 0 12px rgba(181,139,80,.12)}
+.brand-name{display:flex;flex-direction:column;line-height:1.25}
+.brand-name small{font-size:.58rem;letter-spacing:3px;color:#8b969d;font-weight:600;margin-top:5px}
+.navlinks{display:flex;gap:21px;color:#52616b;font-size:.86rem}
+.navlinks a{transition:color .2s}.navlinks a:hover{color:#a77c43}
+.menu{display:none;background:#fff;border:1px solid var(--line);color:var(--text);padding:8px 13px}
+.hero{position:relative;overflow:hidden;padding:105px 0 94px;background:linear-gradient(112deg,#fff 0%,#f5f7f8 52%,#edf2f4 100%);border-bottom:1px solid #dfe5e8}
+.hero:before{content:"";position:absolute;width:760px;height:570px;left:-170px;top:-270px;background:radial-gradient(ellipse,rgba(191,159,112,.22),rgba(132,169,181,.15) 40%,transparent 72%);filter:blur(20px);pointer-events:none}
+.hero:after{content:"";position:absolute;right:0;bottom:0;width:65%;height:2px;background:linear-gradient(90deg,transparent,#c5a06b,#fff,#a9c5ce,transparent);box-shadow:0 0 9px #c9a66e,0 0 22px rgba(169,197,206,.85),0 0 38px rgba(169,197,206,.42)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:58px}
+.eyebrow,.kicker{color:#a47a43;font-size:.75rem;letter-spacing:2.4px;text-transform:uppercase;font-weight:700}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(2.7rem,5.6vw,5rem);line-height:1.22;letter-spacing:-1px;margin:19px 0 22px;color:#182630}
+.hero h1 span{color:#a47d49;text-shadow:0 0 22px rgba(181,139,80,.17)}
+.hero p{color:#5c6a73;max-width:650px;font-size:1.02rem;line-height:2.15}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border:1px solid #b58b50;background:linear-gradient(110deg,#c7a36e,#ad8248);color:#fff;font-weight:750;letter-spacing:.2px;transition:.25s;box-shadow:0 5px 17px rgba(181,139,80,.17)}
+.btn:hover{background:linear-gradient(110deg,#d4b17d,#bd955c);box-shadow:0 0 12px rgba(181,139,80,.42),0 0 28px rgba(181,139,80,.2);transform:translateY(-2px)}
+.btn.outline{background:rgba(255,255,255,.6);color:#34434c;border-color:#b9c4ca;box-shadow:none}
+.btn.outline:hover{border-color:#b58b50;color:#9b713e;box-shadow:0 0 17px rgba(181,139,80,.18)}
+.visual{min-height:390px;border:1px solid #d6c4a8;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(233,240,242,.97));padding:24px;position:relative;overflow:hidden;box-shadow:0 22px 65px rgba(42,58,67,.12),0 0 20px rgba(181,139,80,.12)}
+.visual:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.9) 46%,transparent 66%);pointer-events:none}
+.visual:after{content:"";position:absolute;inset:12px;border:1px solid rgba(181,139,80,.3);pointer-events:none;box-shadow:inset 0 0 16px rgba(181,139,80,.07),0 0 12px rgba(181,139,80,.12)}
+.house{height:270px;display:grid;place-items:center;font-size:10rem;color:#9c8056;text-shadow:0 0 15px rgba(181,139,80,.25),0 0 55px rgba(181,139,80,.16)}
+.device{position:absolute;background:rgba(255,255,255,.95);border:1px solid #d5c19f;padding:11px 15px;color:#46545d;font-size:.78rem;box-shadow:0 5px 20px rgba(40,54,62,.1),0 0 13px rgba(181,139,80,.13)}
+.d1{top:30px;right:30px}.d2{bottom:35px;right:35px}.d3{bottom:35px;left:30px}.status{color:#a47a43;font-weight:700}
+section{padding:88px 0;border-bottom:1px solid #e0e6e9}
+.section-head{max-width:780px;margin-bottom:39px}
+.section-head h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.9rem,3vw,2.7rem);font-weight:500;letter-spacing:-.3px;margin:8px 0 12px;color:#1b2a33}
+.section-head p{color:var(--muted);margin:0;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{position:relative;background:linear-gradient(145deg,#fff,#f9fbfc);border:1px solid #dbe2e6;padding:25px 24px;transition:border-color .25s,transform .25s,box-shadow .25s;overflow:hidden;box-shadow:0 5px 18px rgba(36,53,63,.035)}
+.card:before{content:"";position:absolute;top:0;right:0;width:52px;height:2px;background:linear-gradient(90deg,#fff,#c49a60);box-shadow:0 0 8px rgba(181,139,80,.8),0 0 18px rgba(181,139,80,.35);transition:width .35s}
+.card:after{content:"";position:absolute;inset:0;border:1px solid transparent;pointer-events:none;transition:box-shadow .3s}
+.card:hover{transform:translateY(-4px);border-color:#c4a577;box-shadow:0 12px 32px rgba(37,54,64,.09),0 0 18px rgba(181,139,80,.14)}
+.card:hover:before{width:100%}
+.card:hover:after{box-shadow:inset 0 0 14px rgba(181,139,80,.08),0 0 13px rgba(181,139,80,.13)}
+.icon{font-size:1.65rem;margin-bottom:13px;filter:drop-shadow(0 0 7px rgba(181,139,80,.2))}
+.card h3{font-size:1.08rem;font-weight:700;margin:0 0 9px;color:#24343e}
+.card p,.card li{color:#65737c;font-size:.91rem;line-height:2}
+.card ul{padding-right:19px;margin-bottom:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.highlight{position:relative;background:linear-gradient(120deg,#fff,#f1f5f6);border:1px solid #d5dfe3;padding:29px;box-shadow:0 8px 25px rgba(35,51,61,.045)}
+.highlight:after{content:"";position:absolute;top:0;right:0;width:2px;height:100%;background:linear-gradient(transparent,#c39b65,#fff,#a9c5ce,transparent);box-shadow:0 0 12px rgba(181,139,80,.5),0 0 20px rgba(169,197,206,.4)}
+.highlight h3{margin-top:0;color:#9d7543}
+.highlight p{color:#5e6c75}
+.tag{display:inline-block;border:1px solid #d7c4a4;color:#987343;padding:3px 10px;font-size:.75rem;margin:3px 2px 0 0;background:#fff}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:#fff;border:1px solid #dbe2e6;padding:22px;position:relative;box-shadow:0 5px 18px rgba(36,53,63,.035)}
+.step:before{counter-increment:step;content:"0" counter(step);color:#ad854e;font-family:Georgia,serif;font-size:1.45rem}
+.step h3{margin:7px 0;color:#263740}.step p{color:var(--muted);font-size:.9rem}
+.app-card{display:grid;grid-template-columns:145px 1fr;gap:27px;align-items:center}
+.app-icon{width:120px;height:120px;border:1px solid #c9ad7e;background:radial-gradient(circle at 50% 45%,#e5ecec,#fff 70%);display:grid;place-items:center;font-size:3.3rem;color:#9b794b;box-shadow:0 0 25px rgba(181,139,80,.16),0 8px 25px rgba(40,54,62,.08)}
+.note{border-right:2px solid #bd965f;padding:13px 17px;background:#fbf8f2;color:#74654f;font-size:.89rem;margin-top:18px}
+.table-wrap{overflow-x:auto;border:1px solid #dbe2e6;box-shadow:0 5px 18px rgba(36,53,63,.035)}
+table{border-collapse:collapse;width:100%;min-width:650px;background:#fff}
+th,td{text-align:right;padding:15px 17px;border-bottom:1px solid #e2e7ea}
+th{background:#f1f4f5;color:#9b7443;font-weight:700}
+td{color:#586771}tr:last-child td{border-bottom:0}
+.faq details{background:#fff;border:1px solid #dbe2e6;padding:17px 20px;margin:10px 0;box-shadow:0 4px 15px rgba(36,53,63,.025)}
+.faq summary{cursor:pointer;font-weight:700;color:#2b3b45}
+.faq details[open]{border-color:#c5a16f;box-shadow:0 0 15px rgba(181,139,80,.1)}.faq details p{color:var(--muted);margin-bottom:0}
+.contact{background:linear-gradient(115deg,#fff,#edf2f3);border:1px solid #d0dce0;padding:35px;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;overflow:hidden;box-shadow:0 12px 35px rgba(37,54,64,.06)}
+.contact:after{content:"";position:absolute;left:-90px;top:-150px;width:360px;height:300px;background:radial-gradient(ellipse,rgba(181,139,80,.2),transparent 70%);pointer-events:none}
+.contact>*{position:relative;z-index:1}.contact p{color:var(--muted);margin-bottom:0}
+footer{padding:29px 0;color:#77848c;font-size:.84rem;background:#f0f3f4}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:850px){.hero-grid,.two{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.navlinks{display:none;position:absolute;top:85px;right:0;left:0;background:#fff;padding:20px 5%;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.show{display:flex}.menu{display:block}.visual{min-height:340px}}
+@media(max-width:560px){.grid,.steps{grid-template-columns:1fr}.hero{padding:68px 0}.hero h1{font-size:2.8rem}.app-card{grid-template-columns:1fr}.app-icon{width:95px;height:95px}.contact{display:block}.contact .btn{margin-top:18px}.nav{height:74px}.navlinks{top:73px}}
+
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<a class="brand" href="#home"><span class="logo">N</span><span class="brand-name"><span>NOVIK</span><small>SMART HOME</small></span></a>
+<button class="menu" id="menuBtn" aria-label="باز کردن منو">☰</button>
+<nav class="navlinks" id="navlinks"><a href="#intro">خانه هوشمند چیست؟</a><a href="#benefits">مزایا</a><a href="#equipment">تجهیزات</a><a href="#how">نحوه اجرا</a><a href="#faq">سؤالات</a></nav>
+</div></header>
+<main>
+
+<section id="intro"><div class="container"><div class="section-head"><div class="kicker">01 / INTRODUCTION</div><h2>خانه هوشمند چیست؟</h2><p>خانه هوشمند، فضایی است که در آن تعدادی از تجهیزات الکتریکی و الکترونیکی به کمک فناوری‌هایی مانند Wi‑Fi، Zigbee یا پروتکل‌های دیگر به هم متصل می‌شوند و امکان کنترل، زمان‌بندی و اجرای سناریوهای خودکار را فراهم می‌کنند.</p></div>
+<div class="two"><div class="highlight"><h3>کنترل متمرکز</h3><p>به‌جای کنترل جداگانه هر وسیله، می‌توان تجهیزات سازگار را از طریق یک پنل دیواری یا دستیار صوتی مدیریت کرد.</p><span class="tag">کنترل از راه دور</span><span class="tag">زمان‌بندی</span><span class="tag">سناریو</span></div><div class="highlight"><h3>خودکارسازی</h3><p>با تعریف شرط و زمان، بعضی کارها بدون نیاز به فرمان دستی انجام می‌شوند؛ برای مثال روشن‌شدن چراغ ورودی هنگام تشخیص حرکت، در صورت پشتیبانی تجهیزات.</p><span class="tag">سنسورها</span><span class="tag">قوانین هوشمند</span><span class="tag">هماهنگی تجهیزات</span></div></div></div></section>
+<section id="benefits"><div class="container"><div class="section-head"><div class="kicker">02 / BENEFITS</div><h2>مزایای هوشمندسازی خانه</h2><p>مزایا به نوع تجهیزات، طراحی سیستم، کیفیت نصب و شیوه استفاده بستگی دارند.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">🎛️</div><h3>راحتی و کنترل آسان</h3><p>مدیریت چند وسیله از یک پنل یا رابط کنترل مرکزی، بدون نیاز به مراجعه جداگانه به هر کلید.</p></article>
+<article class="card"><div class="icon">⚡</div><h3>مدیریت مصرف انرژی</h3><p>زمان‌بندی روشنایی و تجهیزات و بررسی الگوی مصرف، می‌تواند به کاهش استفاده غیرضروری کمک کند.</p></article>
+<article class="card"><div class="icon">🛡️</div><h3>افزایش آگاهی امنیتی</h3><p>سنسور در و پنجره، تشخیص حرکت و دوربین‌های سازگار می‌توانند اعلان‌ها و امکان پایش فراهم کنند.</p></article>
+<article class="card"><div class="icon">⏱️</div><h3>زمان‌بندی خودکار</h3><p>تنظیم روشن و خاموش شدن تجهیزات در ساعت‌های مشخص یا بر اساس رویدادهای تعریف‌شده.</p></article>
+<article class="card"><div class="icon">🌡️</div><h3>آسایش محیط</h3><p>کنترل هوشمند دما، تهویه و پرده‌ها برای مدیریت بهتر شرایط محیطی، در صورت سازگاری سیستم.</p></article>
+<article class="card"><div class="icon">🏠</div><h3>مدیریت یکپارچه</h3><p>امکان ساخت سناریوهایی مانند «خروج از خانه» برای اجرای چند فرمان هماهنگ با یک انتخاب.</p></article>
+</div></div></section>
+<section id="equipment"><div class="container"><div class="section-head"><div class="kicker">03 / EQUIPMENT</div><h2>تجهیزات مورد استفاده در خانه هوشمند</h2><p>هر پروژه با توجه به نیاز ساختمان انتخاب می‌شود؛ لازم نیست همه تجهیزات در یک خانه نصب شوند.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">💡</div><h3>روشنایی هوشمند</h3><p>لامپ هوشمند، کلید لمسی یا رله هوشمند برای روشنایی، خاموشی، زمان‌بندی و در برخی مدل‌ها تنظیم شدت و رنگ نور.</p></article>
+<article class="card"><div class="icon">🔌</div><h3>پریز و رله هوشمند</h3><p>برای کنترل برق برخی وسایل و زمان‌بندی آن‌ها. توان مجاز و نوع بار الکتریکی باید با مشخصات سازنده مطابقت داشته باشد.</p></article>
+<article class="card"><div class="icon">🌡️</div><h3>ترموستات و کنترل دما</h3><p>برای مدیریت سیستم‌های گرمایش و سرمایش سازگار و تنظیم برنامه دمایی.</p></article>
+<article class="card"><div class="icon">🪟</div><h3>موتور پرده و کرکره</h3><p>باز و بسته‌کردن پرده‌ها با اپلیکیشن، زمان‌بندی یا سناریوهای تعریف‌شده.</p></article>
+<article class="card"><div class="icon">🚪</div><h3>سنسور در و پنجره</h3><p>تشخیص باز یا بسته بودن ورودی‌ها و ارسال اعلان یا فعال‌کردن یک سناریوی مشخص.</p></article>
+<article class="card"><div class="icon">🚶</div><h3>سنسور حرکت</h3><p>تشخیص حرکت برای اجرای خودکار روشنایی یا ارسال اعلان، متناسب با محل نصب.</p></article>
+<article class="card"><div class="icon">💧</div><h3>سنسور نشت آب</h3><p>تشخیص آب‌ریزی در نقاطی مانند زیر سینک یا کنار ماشین لباسشویی و اطلاع‌رسانی سریع.</p></article>
+<article class="card"><div class="icon">📷</div><h3>دوربین و زنگ هوشمند</h3><p>پایش تصویری و دریافت اعلان؛ انتخاب و نصب باید با رعایت حریم خصوصی افراد و قوانین محل انجام شود.</p></article>
+<article class="card"><div class="icon">🧠</div><h3>هاب یا کنترلر مرکزی</h3><p>هماهنگ‌کردن برخی تجهیزات و پروتکل‌ها؛ بعضی دستگاه‌ها مستقیم به Wi‑Fi وصل می‌شوند و بعضی به هاب نیاز دارند.</p></article>
+<article class="card"><div class="icon">🖥️</div><h3>پنل لمسی هوشمند</h3><p>رابط دیواری برای کنترل روشنایی، سناریوها و تجهیزات سازگار از یک نقطه ثابت.</p></article>
+<article class="card"><div class="icon">🔔</div><h3>آژیر و اعلان‌دهنده</h3><p>اعلام رویدادهایی مانند هشدار سنسور یا وضعیت‌های تعریف‌شده در سامانه.</p></article>
+<article class="card"><div class="icon">📡</div><h3>ماژول ارتباطی</h3><p>ماژول‌های Wi‑Fi، Zigbee، Bluetooth یا سایر فناوری‌ها برای اتصال تجهیزات، مطابق طراحی پروژه.</p></article>
+</div>
+<div class="note">نکته ایمنی: نصب کلیدها، رله‌ها و تجهیزات متصل به برق شهر باید توسط فرد متخصص و مطابق استانداردهای برق انجام شود. پیش از خرید، ولتاژ، جریان، توان، نوع سیم‌کشی و سازگاری تجهیزات بررسی شود.</div>
+</div></section>
+<section id="protocols"><div class="container"><div class="section-head"><div class="kicker">05 / CONNECTIVITY</div><h2>فناوری‌های ارتباطی و اصطلاحات مهم</h2><p>برای انتخاب تجهیزات، شناخت روش ارتباط آن‌ها اهمیت دارد.</p></div>
+<div class="table-wrap"><table><thead><tr><th>فناوری</th><th>توضیح ساده</th><th>نکته مهم</th></tr></thead><tbody>
+<tr><td>Wi‑Fi</td><td>اتصال دستگاه به شبکه بی‌سیم خانه</td><td>تعداد زیاد دستگاه‌ها می‌تواند بر شبکه و روتر فشار وارد کند.</td></tr>
+<tr><td>Zigbee</td><td>پروتکل کم‌مصرف برای شبکه‌ای از تجهیزات هوشمند</td><td>اغلب به هاب یا هماهنگ‌کننده سازگار نیاز دارد.</td></tr>
+<tr><td>Bluetooth</td><td>ارتباط بی‌سیم در فاصله نزدیک</td><td>برد و امکان کنترل از راه دور به طراحی محصول بستگی دارد.</td></tr>
+<tr><td>Ethernet</td><td>اتصال سیمی به شبکه</td><td>برای برخی کنترلرها و تجهیزات ثابت کاربرد دارد.</td></tr>
+<tr><td>Matter</td><td>استانداردی برای بهبود سازگاری میان اکوسیستم‌های خانه هوشمند</td><td>پشتیبانی واقعی به نسخه و گواهی محصول و کنترلر بستگی دارد.</td></tr>
+</tbody></table></div>
+</div></section>
+<section id="scenarios"><div class="container"><div class="section-head"><div class="kicker">06 / AUTOMATIONS</div><h2>نمونه سناریوهای خانه هوشمند</h2><p>سناریو یعنی چند فرمان یا شرط که با یک انتخاب یا رویداد اجرا می‌شوند.</p></div>
+<div class="grid">
+<article class="card"><h3>سناریوی ورود</h3><p>با ورود به خانه، روشنایی ورودی فعال شود و دمای محیط طبق تنظیمات از پیش تعیین‌شده تنظیم شود.</p></article>
+<article class="card"><h3>سناریوی خروج</h3><p>چراغ‌های انتخاب‌شده خاموش شوند و تجهیزات مشخص‌شده به حالت کم‌مصرف بروند.</p></article>
+<article class="card"><h3>سناریوی شب</h3><p>نورهای اصلی خاموش و چراغ خواب با شدت مناسب روشن شود؛ پرده‌ها نیز در صورت پشتیبانی بسته شوند.</p></article>
+<article class="card"><h3>سناریوی نشت آب</h3><p>در صورت تشخیص نشت، اعلان ارسال شود و در صورت وجود شیر برقی سازگار و نصب اصولی، فرمان قطع آب اجرا شود.</p></article>
+<article class="card"><h3>سناریوی روشنایی خودکار</h3><p>با تشخیص حرکت در بازه زمانی تعیین‌شده، چراغ راهرو روشن و پس از مدت مشخص خاموش شود.</p></article>
+<article class="card"><h3>سناریوی سفر</h3><p>اعلان‌های سنسورها فعال بمانند و وضعیت تجهیزات منتخب از راه دور بررسی شود.</p></article>
+</div></div></section>
+<section id="how"><div class="container"><div class="section-head"><div class="kicker">07 / PROJECT FLOW</div><h2>مراحل اجرای یک پروژه هوشمندسازی</h2><p>اجرای درست با شناخت نیاز ساختمان شروع می‌شود، نه با خرید تعداد زیادی وسیله.</p></div>
+<div class="steps"><div class="step"><h3>نیازسنجی</h3><p>مشخص‌کردن فضاها، خواسته‌ها، اولویت‌ها و بودجه پروژه.</p></div><div class="step"><h3>بررسی زیرساخت</h3><p>بررسی سیم‌کشی، اینترنت، تابلو برق، نوع کلیدها و شرایط ساختمان.</p></div><div class="step"><h3>طراحی و انتخاب</h3><p>انتخاب تجهیزات سازگار، تعیین پروتکل و طراحی سناریوها.</p></div><div class="step"><h3>نصب و راه‌اندازی</h3><p>نصب تخصصی، اتصال به شبکه، آزمایش عملکرد و آموزش استفاده.</p></div></div>
+</div></section>
+<section id="faq"><div class="container"><div class="section-head"><div class="kicker">08 / FAQ</div><h2>پرسش‌های متداول</h2></div><div class="faq">
+<details><summary>آیا برای هوشمندسازی حتماً باید ساختمان در حال ساخت باشد؟</summary><p>خیر. بعضی محصولات بی‌سیم برای خانه‌های آماده نیز قابل استفاده‌اند؛ اما انتخاب آن‌ها به سیم‌کشی، نوع کلید و نیاز پروژه بستگی دارد.</p></details>
+<details><summary>آیا خانه هوشمند بدون اینترنت هم کار می‌کند؟</summary><p>بعضی عملکردهای محلی ممکن است بدون اینترنت ادامه پیدا کنند، اما کنترل از راه دور و برخی سرویس‌های ابری به اینترنت وابسته‌اند. این موضوع باید برای هر محصول بررسی شود.</p></details>
+<details><summary>آیا همه تجهیزات Smart Life با هم سازگارند؟</summary><p>خیر، سازگاری به پروتکل، مدل، منطقه و پشتیبانی سازنده بستگی دارد. پیش از خرید، مشخصات رسمی همان مدل را بررسی کنید.</p></details>
+<details><summary>آیا می‌توان خانه را مرحله‌به‌مرحله هوشمند کرد؟</summary><p>بله. می‌توان از یک بخش مانند روشنایی شروع کرد و بعد تجهیزات دیگر را اضافه کرد؛ بهتر است از ابتدا مسیر توسعه و سازگاری در نظر گرفته شود.</p></details>
+<details><summary>آیا خانه هوشمند همیشه باعث کاهش قبض برق می‌شود؟</summary><p>نه لزوماً. سیستم ابزار مدیریت مصرف فراهم می‌کند، اما میزان صرفه‌جویی به تنظیمات، رفتار مصرفی، نوع تجهیزات و شرایط ساختمان وابسته است.</p></details>
+</div></div></section>
+
+</main>
+<footer><div class="container footer-row"><span>© خانه هوشمند نویک</span><span>آشنایی با فناوری، تجهیزات و راهکارهای خانه هوشمند</span><a href="#home">بازگشت به بالا ↑</a></div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn'), nav=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('show'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('show')));
+</script>
+</body></html>
